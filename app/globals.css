@@ -1,0 +1,409 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import enhanced theme classes */
+@import '../lib/theme/enhanced-theme-classes.css';
+
+@layer base {
+  :root {
+    /* Light theme (fallback) */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 214 100% 35%; /* Dark blue */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 214 100% 35%;
+    --radius: 0.75rem;
+  }
+
+  /* Dark theme - Primary theme */
+  .dark, :root {
+    --background: 222 84% 2%; /* Almost black */
+    --foreground: 0 0% 98%; /* Pure white */
+    --card: 222 84% 4%; /* Very dark blue */
+    --card-foreground: 0 0% 98%;
+    --popover: 222 84% 4%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 214 100% 60%; /* Bright blue */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 25% 12%; /* Dark blue-gray */
+    --secondary-foreground: 0 0% 98%;
+    --muted: 215 25% 12%;
+    --muted-foreground: 217 10% 65%;
+    --accent: 215 25% 15%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 25% 15%;
+    --input: 215 25% 15%;
+    --ring: 214 100% 60%;
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 98%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 98%;
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom Velvoro Dark Theme Styles */
+.velvoro-gradient {
+  background: linear-gradient(135deg, #020617 0%, #1e293b 50%, #1e40af 100%);
+}
+
+.velvoro-gradient-subtle {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.velvoro-card {
+  @apply bg-card border border-border shadow-lg backdrop-blur-sm;
+}
+
+.velvoro-card-elevated {
+  @apply bg-card border border-border shadow-xl backdrop-blur-sm;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.velvoro-button-primary {
+  @apply bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg;
+  transition: all 0.2s ease-in-out;
+}
+
+.velvoro-button-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px -5px rgba(30, 64, 175, 0.4);
+}
+
+.velvoro-button-secondary {
+  @apply bg-secondary hover:bg-secondary/80 text-secondary-foreground border border-border;
+}
+
+.velvoro-button-ghost {
+  @apply hover:bg-accent hover:text-accent-foreground;
+}
+
+.velvoro-badge-primary {
+  @apply bg-primary/20 text-primary border border-primary/30;
+}
+
+.velvoro-badge-success {
+  @apply bg-green-500/20 text-green-400 border border-green-500/30;
+}
+
+.velvoro-badge-warning {
+  @apply bg-yellow-500/20 text-yellow-400 border border-yellow-500/30;
+}
+
+.velvoro-badge-danger {
+  @apply bg-red-500/20 text-red-400 border border-red-500/30;
+}
+
+.velvoro-text-primary {
+  @apply text-primary;
+}
+
+.velvoro-text-secondary {
+  @apply text-muted-foreground;
+}
+
+.velvoro-input {
+  @apply bg-input border-border focus:border-primary focus:ring-2 focus:ring-primary/20;
+}
+
+.velvoro-sidebar {
+  @apply bg-card/50 backdrop-blur-xl border-r border-border;
+}
+
+.velvoro-header {
+  @apply bg-card/80 backdrop-blur-xl border-b border-border;
+}
+
+/* Status indicators */
+.status-active {
+  @apply bg-green-500/20 text-green-400 border border-green-500/30;
+}
+
+.status-pending {
+  @apply bg-yellow-500/20 text-yellow-400 border border-yellow-500/30;
+}
+
+.status-inactive {
+  @apply bg-gray-500/20 text-gray-400 border border-gray-500/30;
+}
+
+.status-error {
+  @apply bg-red-500/20 text-red-400 border border-red-500/30;
+}
+
+/* Glassmorphism effects */
+.glass {
+  @apply bg-white/5 backdrop-blur-md border border-white/10;
+}
+
+.glass-strong {
+  @apply bg-white/10 backdrop-blur-lg border border-white/20;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-card/20;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border hover:bg-primary/50;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary/70;
+}
+
+/* Hidden scrollbars utility classes */
+.scrollbar-hidden {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none; /* Safari and Chrome */
+}
+
+/* Specific classes for live tracking components */
+.live-tracking-sidebar-hidden-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.live-tracking-sidebar-hidden-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.active-orders-hidden-scroll {
+  overflow-y: auto;
+  max-height: 24rem; /* 96 * 0.25rem */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.active-orders-hidden-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-sidebar-hidden-scroll {
+  overflow-y: auto;
+  height: calc(100% - 80px);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.mobile-sidebar-hidden-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Focus styles for better accessibility */
+.focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+}
+
+/* Animation utilities */
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from { 
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to { 
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Improved table styling */
+.velvoro-table {
+  @apply w-full border-collapse;
+}
+
+.velvoro-table th {
+  @apply bg-card/50 text-left font-medium text-foreground border-b border-border px-4 py-3;
+}
+
+.velvoro-table td {
+  @apply border-b border-border px-4 py-3 text-foreground;
+}
+
+.velvoro-table tr:hover {
+  @apply bg-accent/50;
+}
+
+/* Enhanced form styling */
+.velvoro-form-section {
+  @apply space-y-6 p-6 rounded-xl bg-card/30 border border-border;
+}
+
+.velvoro-form-section h3 {
+  @apply text-lg font-semibold text-foreground flex items-center gap-3 pb-3 border-b border-border;
+}
+
+/* Status color utilities */
+.status-collecting {
+  @apply bg-yellow-500/20 text-yellow-400 border border-yellow-500/30;
+}
+
+.status-in-transit {
+  @apply bg-blue-500/20 text-blue-400 border border-blue-500/30;
+}
+
+.status-delivered {
+  @apply bg-green-500/20 text-green-400 border border-green-500/30;
+}
+
+.status-cancelled {
+  @apply bg-red-500/20 text-red-400 border border-red-500/30;
+}
+
+.status-pending {
+  @apply bg-gray-500/20 text-gray-400 border border-gray-500/30;
+}
+
+/* Map specific styles */
+.map-marker {
+  transition: all 0.3s ease;
+}
+
+.map-marker:hover {
+  transform: scale(1.1);
+}
+
+.map-marker.selected {
+  transform: scale(1.25);
+  z-index: 20;
+}
+
+/* Live tracking animation */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.33);
+    opacity: 1;
+  }
+  80%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.pulse-ring {
+  animation: pulse-ring 1.25s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* Live Tracking Container - Scroll-free layout */
+.live-tracking-container {
+  /* Precise height calculation to eliminate scroll bars */
+  height: calc(100vh - 320px); /* Account for header + tabs + padding */
+  overflow: hidden;
+  display: grid;
+  gap: 1.5rem;
+  min-height: 500px;
+}
+
+/* Desktop layout - CSS Grid with exact column sizing */
+@media (min-width: 1024px) {
+  .live-tracking-container {
+    grid-template-columns: 1fr 400px; /* Map takes remaining space, sidebar fixed 400px */
+  }
+}
+
+/* Mobile layout - single column, no scroll bars */
+@media (max-width: 1023px) {
+  .live-tracking-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+  }
+}
+
+/* Map container - precise dimensions, no overflow */
+.live-tracking-map {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Sidebar container - controlled scrolling only where needed */
+.live-tracking-sidebar {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Ensure map card fills container exactly */
+.live-tracking-map .velvoro-card-elevated {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.live-tracking-map .velvoro-card-elevated > div:last-child {
+  flex: 1;
+  overflow: hidden;
+}
