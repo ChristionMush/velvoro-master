@@ -817,10 +817,8 @@ export default function OTLDashboard({ username }: OTLDashboardProps) {
                         <SelectValue placeholder="Select reason" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="construction">Construction</SelectItem>
-                        <SelectItem value="accident">Accident</SelectItem>
-                        <SelectItem value="flooding">Flooding</SelectItem>
-                        <SelectItem value="maintenance">Maintenance</SelectItem>
+                        <SelectItem value="road-closed">Road closed</SelectItem>
+                        <SelectItem value="pedestrian-route">Pedestrian Route</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
